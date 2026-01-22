@@ -1,16 +1,42 @@
-# movie_explorer_app
+# Movie Explorer App 3 Hr 📱
 
-A new Flutter project.
+## App Overview
+A simple Flutter app to explore movies using the TMDB (The Movie Database) API (free and open). The app will have 4–5 screens including a splash, list, search, Booking Screen and details.
 
-## Getting Started
+## 🔹 Features & Screens
 
-This project is a starting point for a Flutter application.
+### 1. Splash Screen
+- App logo with a small animation.
+- Navigates to home after 2 seconds.
 
-A few resources to get you started if this is your first Flutter project:
+### 2. Home Screen & Listing (Movies List)
+- Search bar for entering a movie title.
+- Fetch movies from OMDb API.
+- Display results in a scrollable list/grid with:
+  - Poster (or placeholder if not available)
+  - Title
+  - Year
+- Pagination support (page=1,2,3...) since OMDb only returns 10 results per page.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### 3. Movie Details Screen
+- On tapping a movie, navigate to details.
+- Show movie Poster (if available), title, Year, Genre, Director, IMDb Rating.
+- Book a movie by choosing a date and time.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 4. Booking Screen
+- Show the informations selected in booking, and a Bar code.
+
+## 🔹 API Endpoints (TMDB Free API)
+
+**List Movies:**
+```
+https://omdbapi.com/?apikey=YOUR_KEY&s=avengers&page=1
+```
+
+**Movie Details:**
+```
+https://www.omdbapi.com/?apikey=YOUR_KEY&i=tt0848228&plot=full
+```
+
+## FIGMA DESIGN
+https://www.figma.com/design/hB4ixWmcdggk1cz88Btsfy/flutter-test?node-id=0-1&p=f
