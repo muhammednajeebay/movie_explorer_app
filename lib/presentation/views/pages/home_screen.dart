@@ -157,18 +157,18 @@ class _HomeScreenState extends State<HomeScreen> {
           alignment: Alignment.center,
           children: [
             SizedBox(
-              height: 250,
+              height: 300,
               width: double.infinity,
-              child: Opacity(
-                opacity: 0.3,
-                child: Image.network(movies[0].poster, fit: BoxFit.cover),
-              ),
+              // child: Opacity(
+              //   opacity: 0.3,
+              //   child: Image.network(movies[0].poster, fit: BoxFit.cover),
+              // ),
             ),
-            const Icon(
-              Icons.play_circle_outline,
-              color: Colors.white60,
-              size: 60,
-            ),
+            // const Icon(
+            //   Icons.play_circle_outline,
+            //   color: Colors.white60,
+            //   size: 60,
+            // ),
 
             Positioned(
               bottom: 10,
