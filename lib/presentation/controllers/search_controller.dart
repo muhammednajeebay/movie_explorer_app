@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:movie_explorer_app/data/models/movie.dart';
+import 'package:movie_explorer_app/data/services/movie_service.dart';
+
+class SearchScreenController with ChangeNotifier {
+  final MovieService movieService;
+
+  SearchScreenController({required this.movieService});
+
+  List<Movie> _movies = [];
+  List<Movie> get movies => _movies;
+
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  String _error = '';
+  String get error => _error;
+
+  int _currentPage = 1;
+  int _totalResults = 0;
+  int get totalResults => _totalResults;
+
+  String _currentQuery = 'Avengers';
+  String get currentQuery => _currentQuery;
+
+  bool get hasMore => _movies.length < _totalResults;
+
+  Future<void> searchMovies(String query) async {
+    if (query.trim().isEmpty) return;
+
+    _currentQuery = query;
+    _currentPage = 1;
+    _movies = [];
+    _totalResults = 0;
+    _error = '';
+
+    await _fetchMovies();
+  }
+
+  Future<void> loadMore() async {
+    if (_isLoading || !hasMore) return;
+    _currentPage++;
+    await _fetchMovies();
+  }
+
+  Future<void> _fetchMovies() async {
+    if (_currentQuery.isEmpty) return;
+
+    _isLoading = true;
+    _error = '';
+    notifyListeners();
+
+    try {
+      final result = await movieService.searchMovies(
+        _currentQuery,
+        page: _currentPage,
+      );
+
+      if (result.response) {
+        if (_currentPage == 1) {
+          _movies = result.movies;
+          _totalResults = result.totalResults;
+        } else {
+          _movies.addAll(result.movies);
+        }
+      } else {
+        _error = result.error ?? 'Unknown error occurred';
+      }
+    } catch (e) {
+      _error = e.toString();
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+}

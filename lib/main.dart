@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movie_explorer_app/presentation/controllers/search_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:movie_explorer_app/core/theme/theme.dart';
 import 'package:movie_explorer_app/presentation/controllers/home_controller.dart';
@@ -24,6 +25,12 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProxyProvider<MovieService, HomeController>(
           create: (context) =>
               HomeController(movieService: context.read<MovieService>()),
+          update: (_, service, controller) => controller!..movieService,
+        ),
+        ChangeNotifierProxyProvider<MovieService, SearchScreenController>(
+          create: (context) => SearchScreenController(
+            movieService: context.read<MovieService>(),
+          ),
           update: (_, service, controller) => controller!..movieService,
         ),
         ChangeNotifierProxyProvider<MovieService, MovieDetailsController>(
